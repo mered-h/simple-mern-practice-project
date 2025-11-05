@@ -3,6 +3,7 @@ import { connectDB } from "./config/db.js";
 import dotenv from "dotenv";
 
 import Product from "./models/product.model.js";
+import mongoose from "mongoose";
 
 dotenv.config();
 const app = express();
@@ -10,6 +11,26 @@ app.use(express.json());
 
 app.get("/", (req, res) => {
   res.send("hello backend");
+});
+
+app.get("/api/products/:id", async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res
+      .status(404)
+      .json({ sucess: false, message: "product not found" });
+  }
+
+  try {
+    const product = await Product.findById(req.params.id);
+    return res.status(200).json({ sucess: true, data: product });
+  } catch (error) {
+    console.log("Error while fetching a product: ", error.message);
+    return res
+      .status(404)
+      .json({ sucess: false, message: "product not found" });
+  }
 });
 
 app.post("/api/products", async (req, res) => {
