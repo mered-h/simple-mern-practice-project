@@ -88,6 +88,24 @@ app.put("/api/products/:id", async (req, res) => {
   }
 });
 
+app.delete("/api/products/:id", async (req, res) => {
+  const { id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    return res
+      .status(404)
+      .json({ sucess: false, message: "product not found" });
+  }
+
+  try {
+    await Product.findByIdAndDelete(id);
+    res.status(200).json({ sucess: true, message: "Product deleted" });
+  } catch (error) {
+    console.log("Error when deleting a product");
+    res.status(500).json({ sucess: false, message: "server error" });
+  }
+});
+
 let PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   connectDB();
