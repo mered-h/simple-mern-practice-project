@@ -13,6 +13,16 @@ app.get("/", (req, res) => {
   res.send("hello backend");
 });
 
+app.get("/api/products", async (req, res) => {
+  try {
+    const allProducts = await Product.find();
+    res.status(200).json({ sucess: true, data: allProducts });
+  } catch (error) {
+    console.log("Error while fetching products: ", error.message);
+    res.status(500).json({ sucess: false, message: "server error" });
+  }
+});
+
 app.get("/api/products/:id", async (req, res) => {
   const { id } = req.params;
 
@@ -24,12 +34,10 @@ app.get("/api/products/:id", async (req, res) => {
 
   try {
     const product = await Product.findById(req.params.id);
-    return res.status(200).json({ sucess: true, data: product });
+    res.status(200).json({ sucess: true, data: product });
   } catch (error) {
     console.log("Error while fetching a product: ", error.message);
-    return res
-      .status(404)
-      .json({ sucess: false, message: "product not found" });
+    res.status(404).json({ sucess: false, message: "product not found" });
   }
 });
 
@@ -46,10 +54,10 @@ app.post("/api/products", async (req, res) => {
 
   try {
     await newProduct.save();
-    return res.status(201).json({ sucess: true, data: newProduct });
+    res.status(201).json({ sucess: true, data: newProduct });
   } catch (error) {
     console.log("error when creating a product: ", error.message);
-    return res.status(500).json({ sucess: false, message: "server error" });
+    res.status(500).json({ sucess: false, message: "server error" });
   }
 });
 
