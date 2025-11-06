@@ -1,9 +1,16 @@
-import { Button } from "@chakra-ui/react";
+import { Route, Routes } from "react-router-dom";
+import HomePage from "./pages/HomePage.jsx";
+import CreatePage from "./pages/CreatePage.jsx";
+import EditPage from "./pages/EditPage.jsx";
 
 function App() {
   return (
     <>
-      <Button> Hello React </Button>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/create" element={<CreatePage />} />
+        <Route path="/edit" element={<EditPage />} />
+      </Routes>
     </>
   );
 }
