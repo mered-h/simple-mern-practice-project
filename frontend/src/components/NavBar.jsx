@@ -1,15 +1,18 @@
+import { Link } from "react-router-dom";
+import { FaPlus } from "react-icons/fa";
 import "./navbar.css";
 
 const NavBar = () => {
   return (
     <nav>
-      <div class="site-name">MyShop</div>
+      <div className="site-name">
+        <Link to={"/"}>MyShop</Link>
+      </div>
       <ul>
         <li>
-          <a href="#home">Home</a>
-        </li>
-        <li>
-          <a href="#add-product">Add Product</a>
+          <Link to={"/create"}>
+            <FaPlus size={"24px"} />
+          </Link>
         </li>
       </ul>
     </nav>
