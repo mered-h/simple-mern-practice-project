@@ -1,11 +1,12 @@
 import { FaEdit, FaTrash } from "react-icons/fa";
 import "./product.css";
 
-const Product = ({ name, price, imagePath }) => {
+const Product = ({ product }) => {
+  const { _id, name, price, image } = product;
   return (
     <>
       <div className="product">
-        <img src={imagePath} alt={name} />
+        <img src={image} alt={name} />
         <h3>{name}</h3>
         <p>{price}</p>
         <button>
