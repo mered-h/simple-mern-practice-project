@@ -6,7 +6,9 @@ const NavBar = () => {
   return (
     <nav>
       <div className="site-name">
-        <Link to={"/"}>MyShop</Link>
+        <Link to={"/"} id="home">
+          MyShop
+        </Link>
       </div>
       <ul>
         <li>
