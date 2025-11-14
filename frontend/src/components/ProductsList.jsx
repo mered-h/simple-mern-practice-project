@@ -1,10 +1,10 @@
 import Product from "./Product.jsx";
 import { useEffect, useState } from "react";
+import { CircularProgress } from "react-loader-spinner";
 import "./productsList.css";
 
 const ProductsList = () => {
   const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   let tempList = [];
 
@@ -16,8 +16,6 @@ const ProductsList = () => {
         setProducts(resJson.data);
       } catch (error) {
         console.log("Error fetching data", error.message);
-      } finally {
-        setLoading(false);
       }
     };
 
