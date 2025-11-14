@@ -1,29 +1,8 @@
 import { FaEdit, FaTrash } from "react-icons/fa";
 import "./product.css";
-import { useNavigate } from "react-router-dom";
 
-const Product = ({ product }) => {
+const Product = ({ product, index, deleteProduct }) => {
   const { _id, name, price, image } = product;
-  const navigate = useNavigate();
-
-  const onDeleteClicked = (productId) => {
-    deleteProduct(productId);
-
-    navigate("/");
-  };
-
-  const deleteProduct = async (productId) => {
-    try {
-      const res = await fetch(
-        `http://localhost:8000/api/products/${productId}`,
-        {
-          method: "DELETE",
-        }
-      );
-    } catch (error) {
-      console.log("error when deleting a product");
-    }
-  };
 
   return (
     <>
@@ -34,7 +13,7 @@ const Product = ({ product }) => {
         <button>
           <FaEdit />
         </button>
-        <button onClick={(e) => onDeleteClicked(_id)}>
+        <button onClick={(e) => deleteProduct(_id, index)}>
           <FaTrash />
         </button>
       </div>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./createPage.css";
 
-const CreatePage = () => {
+const CreatePage = ({ addProduct }) => {
   const [name, setName] = useState("");
   const [price, setPrice] = useState(0);
   const [image, setImage] = useState("");
@@ -18,22 +18,7 @@ const CreatePage = () => {
     };
 
     addProduct(newProduct);
-  };
-
-  const addProduct = async (newProduct) => {
-    try {
-      const res = await fetch("http://localhost:8000/api/products", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(newProduct),
-      });
-    } catch (error) {
-      console.log("error when creating a product", error);
-    } finally {
-      return navigate("/");
-    }
+    navigate("/");
   };
 
   return (
